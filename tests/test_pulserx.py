@@ -39,7 +39,7 @@ def db():
 
 
 def test_readme_numbers_come_from_the_data():
-    readme = open("README.md", encoding="utf-8").read()
+    readme = open("docs/FULL_README.md", encoding="utf-8").read()
     block = readme[readme.index(headline_metrics.START):readme.index(headline_metrics.END) + len(headline_metrics.END)]
     assert block == headline_metrics.render(headline_metrics.compute()), \
         "README metrics are stale: run `python analysis/headline_metrics.py`"

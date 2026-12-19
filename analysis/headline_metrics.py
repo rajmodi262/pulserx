@@ -1,8 +1,8 @@
-"""Every number quoted in README.md, the resume kit and the web dashboard comes from here.
+"""Every number quoted in docs/FULL_README.md, the resume kit and the web dashboard comes from here.
 
 Run after the pipeline. Writes output_marts/headline_metrics.json and rewrites the block
-between the METRICS markers in README.md, so the prose cannot drift from the data.
-tests/test_pulserx.py fails if README.md and the JSON disagree.
+between the METRICS markers in docs/FULL_README.md, so the prose cannot drift from the data.
+tests/test_pulserx.py fails if docs/FULL_README.md and the JSON disagree.
 
 Two kinds of number, kept apart:
   * ARITHMETIC -- counted straight from the marts (coverage, call gaps, capacity).
@@ -141,7 +141,7 @@ def _replace_block(path, start, end, block):
     open(path, "w", encoding="utf-8").write(text[:i] + block + text[j:])
 
 
-def write_readme(m, readme="README.md"):
+def write_readme(m, readme="docs/FULL_README.md"):
     _replace_block(readme, START, END, render(m))
 
 
@@ -149,7 +149,7 @@ if __name__ == "__main__":
     m = compute()
     with open("output_marts/headline_metrics.json", "w", encoding="utf-8") as f:
         json.dump(m, f, indent=2)
-    if os.path.exists("README.md") and START in open("README.md", encoding="utf-8").read():
+    if os.path.exists("docs/FULL_README.md") and START in open("docs/FULL_README.md", encoding="utf-8").read():
         write_readme(m)
     kit = "private/RESUME_AND_INTERVIEW_KIT.md"  # local only (git-ignored)
     if os.path.exists(kit) and RESUME_START in open(kit, encoding="utf-8").read():
