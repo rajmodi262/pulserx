@@ -32,6 +32,47 @@ python alteryx/run_pipeline.py
 python -m pytest
 ```
 
+## Data model
+
+```mermaid
+erDiagram
+  hcp_universe ||--o{ monthly_rx_claims : prescribes
+  hcp_universe ||--o{ rep_call_logs : "is visited"
+  sales_reps ||--o{ rep_call_logs : makes
+  territory_quotas ||--o{ hcp_universe : contains
+  territory_quotas ||--o{ sales_reps : employs
+  hcp_universe {
+    text HCP_NPI
+    text Specialty
+    text Territory_ID
+    text Region
+    text State
+  }
+  monthly_rx_claims {
+    text HCP_NPI
+    text Month_Date
+    text Market_TRx
+    text PulseRx_TRx
+  }
+  rep_call_logs {
+    text Call_ID
+    text HCP_NPI
+    text Rep_ID
+    text Call_Date
+    text Channel
+  }
+  sales_reps {
+    text Rep_ID
+    text Territory_ID
+    text Annual_Call_Capacity
+  }
+  territory_quotas {
+    text Territory_ID
+    text Rep_Count
+    text Annual_Sales_Quota_USD
+  }
+```
+
 ## Limits
 
 - The waste it finds was planted in the data, so finding it proves only that the method works.
