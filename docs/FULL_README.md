@@ -16,7 +16,7 @@ real CMS Medicare data; this one trades real data for a full, runnable tool chai
 | Python pipeline (`alteryx/run_pipeline.py`) | Runs; produces every mart in `output_marts/`. |
 | SQL (`sql/`) | Runs on DuckDB against the CSVs; tests check it matches the pipeline row for row. |
 | Alteryx workflow (`alteryx/*.yxmd`) | Hand-authored for Designer 2023.2, well-formed, same rules as the pipeline (tested). **Not yet opened or run in Alteryx Designer.** Checklist in `alteryx/ALTERYX_WORKFLOW_GUIDE.md`. |
-| Tableau workbook (`tableau/*.twb`) | Starter file: data source, 4 calculated fields (incl. a FIXED LOD), 2 worksheets. **No dashboard yet.** Build spec in `tableau/TABLEAU_DASHBOARD_GUIDE.md`. |
+| Tableau workbook (`tableau/*.twb`) | Hand-written file: 2 data sources, calculated fields (incl. a FIXED LOD), 3 parameters, 5 worksheets, 1 dashboard. **Not yet opened in Tableau.** Its rep capacity (1,440) and overload limit (110%) still differ from the pipeline (720, 115%). Build spec in `tableau/TABLEAU_DASHBOARD_GUIDE.md`. |
 | Web dashboard (`web_dashboard/`) | Runs; every number and the what-if simulator are computed from the marts. |
 
 ## The business question

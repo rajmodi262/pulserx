@@ -20,7 +20,7 @@ Which doctors should a medicine sales team visit, and how often? A practice proj
 | Python and SQL | Work, and tests check that both give the same rows |
 | Web dashboard | Works |
 | Alteryx workflow | Written by hand, **not yet opened in Alteryx** |
-| Tableau file | Two sheets, **no dashboard yet** |
+| Tableau file | Five sheets and a dashboard, written by hand, **not yet opened in Tableau** |
 
 ## Run it
 
@@ -76,6 +76,7 @@ erDiagram
 ## Limits
 
 - The waste it finds was planted in the data, so finding it proves only that the method works.
+- "25 sales people instead of 31" counts the whole country together. Rounded up in each area it is 30, and Dallas needs one more.
 - Groups use volume only. A doctor who already prescribes one brand most of the time has little left to win.
 - The data cannot show whether a visit changes anything.
 

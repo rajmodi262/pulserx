@@ -2,16 +2,13 @@
 
 ## Status -- read this first
 
-The `.twb` is a hand-written **starter** file. It contains:
+The `.twb` was written by hand and **has not been opened in Tableau yet**. It contains:
 
-- a text-file data source on `output_marts/tableau_hcp_targeting_mart.csv` (column list kept in
-  sync with the mart by `tableau/sync_twb_columns.py`, checked by the tests)
-- 4 calculated fields: territory brand share as a FIXED LOD, decile 8-10 reach %, opportunity
-  quadrant, TRx per call
-- 2 worksheets: brand sales by region (bar), market TRx vs brand share by tier (scatter)
+- two text-file data sources: the HCP mart (column list kept in sync by `tableau/sync_twb_columns.py`, checked by the tests) and the territory mart
+- calculated fields: territory brand share as a FIXED LOD, decile 8-10 reach %, opportunity quadrant, TRx per call and others
+- three parameters, five worksheets and one dashboard
 
-It has **no dashboard, no parameters, and has not been opened in Tableau yet**. Everything below is
-the plan for building the rest in the free **Tableau Public** desktop app.
+To correct on first opening: rep capacity is 1,440 there and 720 in the pipeline; the overload limit is 110% there and 115% in the pipeline; `NULLIF` may need replacing. Use the plan below to check each sheet.
 
 ## Build plan
 
